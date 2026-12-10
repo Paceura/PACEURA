@@ -145,11 +145,43 @@ option{background:#0f172a}
 .bi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none;user-select:none}
 .hero.cu::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000a,#0002)}
 .hint{position:absolute;right:14px;bottom:10px;font-size:.7rem;padding:4px 12px;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff33;backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%)}
+/* menu compacto e editor de enquadramento */
+#nav{flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:8px 12px;border-radius:99px;scrollbar-width:none;top:8px}
+#nav::-webkit-scrollbar{display:none}
+#nav .ng{flex-wrap:nowrap;flex:none;gap:5px;padding-right:10px;margin-right:4px;border-right:1px solid #ffffff22}
+#nav .ng>small{width:auto;font-size:.6rem;opacity:.7;margin-right:2px}
+#nav button{flex:none;white-space:nowrap;padding:7px 13px;font-size:.88rem}
+#ed{position:fixed;inset:0;z-index:30;background:#000a;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;place-items:center;padding:16px;overflow:auto}
+.edb{background:linear-gradient(145deg,#ffffff24,#ffffff0a),#0d1730;border:1px solid #ffffff33;border-radius:28px;padding:22px;display:grid;gap:12px;max-width:100%;justify-items:center;box-shadow:inset 0 1px 0 #ffffff45,0 24px 60px #000a}
+.edb h3{margin:0}.edb .row{width:100%;justify-content:center}
+#edf{position:relative;overflow:hidden;cursor:grab;touch-action:none;border:2px solid #ffffff77;background:#000}
+#edi{position:absolute;max-width:none;user-select:none;pointer-events:none}
+/* barra lateral, cores, ranking */
+#nav{position:fixed;left:10px;top:10px;bottom:10px;width:250px;z-index:7;display:flex;flex-direction:column;flex-wrap:nowrap;overflow-x:hidden;overflow-y:auto;border-radius:28px;padding:72px 12px 14px;gap:2px;translate:-115% 0;transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+body.sbo #nav{translate:0 0}
+#nav .ng{flex-direction:column;align-items:stretch;border:0;padding:0;margin:0 0 4px;gap:3px}
+#nav .ng>small{display:block;margin:12px 6px 2px;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
+#nav button{width:100%;text-align:left;border-radius:14px;padding:10px 14px;font-size:.92rem}
+.sbh{display:flex;gap:10px;align-items:center;padding:0 4px 10px}.sbh .av{width:46px;height:46px;font-size:18px;flex:none}
+#burger{position:fixed;top:12px;left:12px;z-index:8;width:46px;height:46px;padding:0;border-radius:50%;font-size:20px}
+#sbk{display:none}
+@media(min-width:901px){body{transition:padding .35s}body.sbo{padding-left:270px}}
+@media(max-width:900px){main{padding-top:68px}body.sbo #sbk{display:block;position:fixed;inset:0;z-index:6;background:#0009}}
+#ed,#kp{position:fixed;inset:0;z-index:30;background:#000a;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;place-items:center;padding:16px;overflow:auto}
+.col{display:grid;gap:6px;width:min(420px,100%)}.col button{text-align:left}
+.ph{display:flex;gap:14px;align-items:center;margin:4px 0 14px}.ph>span{font-size:1.7rem;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#ffffff2e,#ffffff0a);border:1px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff55}.ph h2{margin:0}
+.card.c-g{background:linear-gradient(145deg,#22c55eb8,#15803d66)}.card.c-r{background:linear-gradient(145deg,#ef4444b8,#991b1b66)}.card.c-o{background:linear-gradient(145deg,#f59e0bb8,#b4530966)}.card.c-p{background:linear-gradient(145deg,#a855f7b8,#6b21a866)}.card.c-c{background:linear-gradient(145deg,#06b6d4b8,#0e749066)}.card.c-b{background:linear-gradient(145deg,#3b82f6b8,#1b55a366)}
+.k small{color:#ffffffd5}
+button.ok:not(.bn){background:linear-gradient(180deg,#4ade80cc,#16a34acc);border-color:#ffffff55}
+button.no:not(.bn){background:linear-gradient(180deg,#f87171cc,#dc2626cc);border-color:#ffffff55}
+li button[aria-label=Remover],.tbl button[aria-label=Remover]{background:linear-gradient(180deg,#f8717177,#dc262666)}
+.rk{list-style:none}.rk li{align-items:center;gap:12px}.rk .pos{min-width:48px;text-align:center;border-radius:12px;padding:6px 8px;background:#ffffff1c}
+.pod div{box-shadow:inset 0 1px 0 #ffffff66,0 12px 30px #0005}
 </style>
 </head>
 <body>
 <div id="setup"></div>
-<main><h1>PACEURA <small>SUA VIDA, SUA AURA, SUA EVOLUÇÃO.</small></h1><nav id="nav"></nav><div id="app"></div></main>
+<button id="burger" onclick="sb()" aria-label="Abrir ou fechar o menu">☰</button><div id="sbk" onclick="sb(false)"></div><aside id="nav"></aside><main><h1>PACEURA <small>SUA VIDA, SUA AURA, SUA EVOLUÇÃO.</small></h1><div id="app"></div></main>
 <div id="focus"><div><p id="fsub"></p><div id="clock">00:00:00</div><p class="mut">Modo foco ligado. Ative também o “Não perturbe” do seu aparelho.</p><div class="row" style="justify-content:center"><button id="pause" onclick="pause()">Pausar</button><button class="p" onclick="stop()">Encerrar e salvar</button></div></div></div>
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -177,7 +209,8 @@ Medicina:['⚕',['Plantão','#042f2e','#0d9488'],['Cardio','#450a0a','#e11d48']]
 Direito:['⚖',['Toga','#1c1917','#92400e'],['Tribunal','#172554','#475569']],
 Engenharia:['⚙',['Obra','#422006','#d97706'],['Projeto','#0c4a6e','#0284c7']],
 Tecnologia:['⌨',['Código','#022c22','#16a34a'],['Neon','#2e1065','#db2777']],
-Natureza:['🌿',['Floresta','#052e16','#4d7c0f'],['Oceano','#082f49','#0891b2']]};
+Natureza:['🌿',['Floresta','#052e16','#4d7c0f'],['Oceano','#082f49','#0891b2']],
+Finanças:['💰',['Bull','#052e16','#16a34a'],['Ouro','#422006','#eab308']],Esportes:['⚽',['Campo','#14532d','#22c55e'],['Arena','#1e1b4b','#ef4444']],Música:['🎵',['Show','#2e1065','#ec4899'],['Vinil','#0f172a','#f97316']],'Pôr do sol':['🌅',['Verão','#7c2d12','#f43f5e'],['Crepúsculo','#312e81','#fb923c']],Games:['🎮',['Arcade','#0c0a09','#8b5cf6'],['Retrô','#1e3a8a','#14b8a6']]};
 const banners=Object.entries(themes).flatMap(([t,[i,...l]])=>l.map(([n,a,b])=>({t,i,n,css:`background:linear-gradient(120deg,${a},${b})`})));
 
 const tabs=['Painel','Estudo','Sono','Água','Dieta','Vestibular','Investimentos','Ranking','Banners','Meu perfil'];
@@ -194,7 +227,7 @@ const week=f=>[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()
 const chart=(f,max)=>week(f).map(([l,v])=>`<div class="row"><small style="width:40px">${l}</small><div class="bar" style="flex:1"><b style="width:${Math.min(100,v/max*100)}%"></b></div><small style="width:50px">${hm(v)}</small></div>`).join('');
 const sleepOf=d=>S.sleep.filter(x=>x.d==d).reduce((a,x)=>a+x.m,0);
 const avatar=()=>`<div class="av" style="${S.photo?`background-image:url(${S.photo})`:''}">${S.photo?'':'👤'}</div>`;
-const waterCard=()=>`<div class="card blue"><small>Água hoje</small><div class="big">${water()} ml</div><div class="bar"><b style="width:${Math.min(100,water()/S.goal*100)}%"></b></div><small>Meta: ${S.goal} ml</small></div>`;
+const waterCard=()=>`<div class="card c-c"><small>Água hoje</small><div class="big">${water()} ml</div><div class="bar"><b style="width:${Math.min(100,water()/S.goal*100)}%"></b></div><small>Meta: ${S.goal} ml</small></div>`;
 
 const TL={c:'Cripto',m:'Moedas',a:'Ações B3'},TC={c:'#f59e0b',m:'#22d3ee',a:'#a78bfa'};
 const sec=(t,d)=>`<div class="sec"><h2>${t}</h2><small class="mut">${d}</small></div>`;
@@ -212,8 +245,23 @@ const table=()=>!S.inv.length?'<p class="mut">Cadastre seu primeiro ativo acima 
 const bst=()=>{const x=S.bx??50,y=S.by??50;return`object-position:${x}% ${y}%;transform:scale(${(S.bz||100)/100});transform-origin:${x}% ${y}%`};
 const bapply=()=>document.querySelectorAll('.bi').forEach(i=>i.style.cssText=bst());
 function bdrag(e){if(e.target.closest('button,label,input,a'))return;const h=e.currentTarget,r=h.getBoundingClientRect(),x0=e.clientX,y0=e.clientY,bx=S.bx??50,by=S.by??50;h.setPointerCapture(e.pointerId);h.style.cursor='grabbing';const mv=v=>{S.bx=Math.round(Math.max(0,Math.min(100,bx-(v.clientX-x0)/r.width*100)));S.by=Math.round(Math.max(0,Math.min(100,by-(v.clientY-y0)/r.height*100)));bapply()};const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.style.cursor='grab';save()};h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up)}
-function bimg(el){const f=el.files[0];if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,1400/img.width),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.bimg=c.toDataURL('image/jpeg',.75);S.bx=S.by=50;S.bz=100;S.banner=-1;render();toast('Arraste a imagem no banner para escolher a parte que aparece')};img.src=URL.createObjectURL(f)}
+
 const bcard=()=>`<div class="card"><h3>Seu banner</h3><p class="mut">Envie uma imagem e arraste sobre ela para escolher a parte que aparece.</p><div class="row"><label class="gb"><input type="file" accept="image/*" hidden onchange="bimg(this)">📷 ${S.bimg?'Trocar imagem':'Enviar imagem'}</label>${S.bimg&&S.banner!=-1?'<button class="p" onclick="S.banner=-1;render()">Usar este banner</button>':''}${S.bimg?'<button onclick="S.bimg=\'\';if(S.banner==-1)S.banner=0;render()">Remover</button>':''}</div>${S.bimg?`<div class="hero cu" style="min-height:160px;background:#0b1a3a;cursor:grab;touch-action:none" onpointerdown="bdrag(event)"><img class="bi" src="${S.bimg}" style="${bst()}" alt="" draggable="false"><span class="hint">↔ Arraste para enquadrar</span></div><div class="row">Zoom <input type="range" min="100" max="300" value="${S.bz||100}" oninput="S.bz=+this.value;bapply()" onchange="save()" style="flex:1"></div>`:''}</div>`;
+const IC={Painel:'🏠',Estudo:'📚',Sono:'😴',Água:'💧',Dieta:'🥗',Vestibular:'🎓',Investimentos:'📈',Ranking:'🏆',Banners:'🖼️','Meu perfil':'👤',Acessos:'🔑',Equipe:'👥'};
+const INFO={Painel:['Painel','Seu dia em um só lugar'],Estudo:['Estudo e foco','Entre no modo foco e acompanhe suas horas'],Sono:['Sono','Registre suas noites e veja a média da semana'],Água:['Hidratação','Bata a meta de água todos os dias'],Dieta:['Dieta','Anote suas refeições do dia'],Vestibular:['Vestibular','Marque os conteúdos que você já dominou'],Investimentos:['Investimentos','Carteira com cotações em tempo real'],Ranking:['Ranking','Veja quem mais evolui na PACEURA'],Banners:['Banners','Personalize o topo do seu painel'],'Meu perfil':['Meu perfil','Seus dados e objetivos'],Acessos:['Acessos','Aprove ou bloqueie quem entra na plataforma'],Equipe:['Equipe','Quem pode aprovar acessos']};
+const head=()=>tab=='Painel'?'':`<div class="ph"><span>${IC[tab]||''}</span><div><h2>${INFO[tab]?.[0]||tab}</h2><small class="mut">${INFO[tab]?.[1]||''}</small></div></div>`;
+const k=(c,t,v,d='')=>`<div class="card k ${c}"><small>${t}</small><div class="big">${v}</div><small>${d}</small></div>`;
+const sum=f=>week(f).reduce((a,[,v])=>a+v,0);
+const ST={Estudo:()=>`<div class="grid">${k('c-g','Hoje',hm(mins(day())),'Meta: '+(S.user?.hours||2)+'h')}${k('c-b','Esta semana',hm(sum(mins)),'últimos 7 dias')}${k('c-o','Sequência','🔥 '+streak(),'dias seguidos')}</div>`,
+Sono:()=>{const d=week(sleepOf).filter(x=>x[1]),m=d.length?d.reduce((a,x)=>a+x[1],0)/d.length:0,mt=(S.user?.sleep||8)*60,low=m&&m<mt-60;return`<div class="grid">${k('c-p','Última noite',S.sleep.length?hm(S.sleep.at(-1).m):'--','Meta: '+(S.user?.sleep||8)+'h')}${k('c-b','Média 7 dias',m?hm(m):'--',d.length+' noite(s) registradas')}${k(low?'c-r':'c-g','Situação',m?(low?'Abaixo da meta':'Dentro da meta'):'--','')}</div>`},
+Água:()=>{const p=Math.round(water()/S.goal*100);return`<div class="grid">${k('c-c','Hoje',water()+' ml','de '+S.goal+' ml')}${k(p>=100?'c-g':'c-b','Progresso',p+'%',p>=100?'Meta batida! 🎉':'Faltam '+(S.goal-water())+' ml')}</div>`},
+Dieta:()=>`<div class="grid">${k('c-g','Refeições anotadas',S.diet.length)}</div>`,
+Vestibular:()=>{const n=S.vest.filter(x=>x.ok).length,t=S.vest.length;return`<div class="grid">${k('c-g','Concluídos',n,'de '+t+' conteúdos')}${k('c-o','Pendentes',t-n)}${k('c-b','Progresso',(t?Math.round(n/t*100):0)+'%')}</div>`}};
+function sb(o){document.body.classList.toggle('sbo',o??!document.body.classList.contains('sbo'))}
+const sbTop=()=>`<div class="sbh">${avatar()}<div><b>${esc(S.user?.name||'')}</b><br><small class="mut">PACEURA</small></div></div><button onclick="kp()">🔎 Buscar seção <small>Ctrl K</small></button>`;
+function kp(){let m=$('#kp');if(!m){m=document.createElement('div');m.id='kp';m.onclick=e=>{if(e.target==m)m.style.display='none'};document.body.appendChild(m)}m.innerHTML=`<div class="edb"><input id="kq" placeholder="Para onde você quer ir?" autocomplete="off" oninput="kf(this.value)" onkeydown="if(event.key=='Enter')$('#kl button')?.click()"><div id="kl" class="col"></div></div>`;m.style.display='grid';kf('');$('#kq').focus()}
+function kf(q){$('#kl').innerHTML=navGroups().flatMap(g=>g[1]).filter(t=>t.toLowerCase().includes(q.toLowerCase())).map(t=>`<button onclick="$('#kp').style.display='none';go('${t}')">${IC[t]||''} ${t}</button>`).join('')||'<small class="mut">Nada encontrado</small>'}
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='k'&&ready){e.preventDefault();kp()}if(e.key=='Escape'){const m=$('#kp');if(m)m.style.display='none'}});
 const views={
 Acessos(){setTimeout(loadAcc);return'<div class="card"><h2>Solicitações de acesso</h2><button onclick="loadAcc()">Atualizar lista</button><div id="acc">Carregando…</div></div>'},
 Equipe(){setTimeout(loadTeam);return'<div class="card"><h2>Equipe</h2><p class="mut">Quem estiver aqui pode aprovar acessos e avaliações. A pessoa cria a conta com este mesmo e-mail.</p><div class="row"><input id="em" type="email" placeholder="E-mail do membro"><button class="p" onclick="addTeam()">Adicionar à equipe</button></div><div id="team">Carregando…</div></div>'},
@@ -221,9 +269,9 @@ Ranking(){setTimeout(loadRank);return`<div class="chips">${[[0,'Geral'],[7,'Sema
 'Meu perfil'(){const u=S.user,i=(l,k,t='text')=>`<label class="row">${l}<input type="${t}" value="${esc(u[k]??'')}" onchange="up('${k}',this.value)"></label>`;return`<div class="card" style="display:grid;gap:10px">${i('Nome','name')}${i('Sonho','dream')}${i('Curso','course')}${i('Meta de estudo (h)','hours','number')}${i('Meta de sono (h)','sleep','number')}<label class="row">Gênero<select onchange="up('gender',this.value)">${Object.entries(genders).map(([k,v])=>`<option value="${k}" ${(u.gender||'n')==k?'selected':''}>${v}</option>`).join('')}</select></label>${db?'<h3>Avalie a PACEURA</h3><select id="nota">'+[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}</option>`).join('')+'</select><textarea id="av" maxlength="300" placeholder="Como a PACEURA ajuda sua rotina? Seu nome aparecerá junto."></textarea><button onclick="review()">Enviar avaliação</button><button onclick="logout()">Sair da conta</button>':''}</div>`},
 Painel(){const cu=S.banner==-1&&S.bimg,b=cu?{css:'background:#0b1a3a;cursor:grab;touch-action:none'}:banners[S.banner]||banners[0],u=S.user||{};return`<div class="hero${cu?' cu':''}" style="${b.css}"${cu?' onpointerdown="bdrag(event)"':''}>${cu?`<img class="bi" src="${S.bimg}" style="${bst()}" alt="" draggable="false"><span class="hint">↔ Arraste para enquadrar</span>`:`<i>${b.i}</i>`}${avatar()}<h2>${g('Bem-vindo','Bem-vinda','Boas-vindas')}, ${esc(u.name||'')}</h2><p>Lembre-se: todo sofrimento no presente é necessário para aproveitar o futuro.<br><b>${u.dream?'Seu sonho é: '+esc(u.dream):'Conte seu sonho em Meu perfil.'}</b></p><div class="row"><span>${esc(u.course||'')}</span><label><input type="file" accept="image/*" hidden onchange="photo(this)"><u>Adicionar foto</u></label>${S.photo?'<button onclick="S.photo=\'\';render()">Remover foto</button>':''}<button onclick="go('Banners')">Trocar banner</button></div></div>
 ${sec('Hoje','Seu progresso do dia.')}
-<div class="grid"><div class="card blue"><small>Estudo hoje</small><div class="big">${hm(mins(day()))}</div><div class="bar"><b style="width:${Math.min(100,mins(day())/((u.hours||2)*60)*100)}%"></b></div><small>Meta: ${u.hours||2}h · ${streak()} dia(s) seguido(s)</small></div>${waterCard()}
-<div class="card blue"><small>Último sono</small><div class="big">${S.sleep.length?hm(S.sleep.at(-1).m):'--'}</div><div class="bar"><b style="width:${S.sleep.length?Math.min(100,S.sleep.at(-1).m/((u.sleep||8)*60)*100):0}%"></b></div><small>Meta: ${u.sleep||8}h</small></div>
-<div class="card blue"><div class="row" style="justify-content:space-between"><small>Investimentos</small><button onclick="S.hide=!S.hide;render()" aria-label="Mostrar ou ocultar valor">${S.hide?'🙈':'👁'}</button></div><div class="big">${money(total())}</div>${pct()}</div></div>
+<div class="grid"><div class="card c-g"><small>Estudo hoje</small><div class="big">${hm(mins(day()))}</div><div class="bar"><b style="width:${Math.min(100,mins(day())/((u.hours||2)*60)*100)}%"></b></div><small>Meta: ${u.hours||2}h · ${streak()} dia(s) seguido(s)</small></div>${waterCard()}
+<div class="card c-p"><small>Último sono</small><div class="big">${S.sleep.length?hm(S.sleep.at(-1).m):'--'}</div><div class="bar"><b style="width:${S.sleep.length?Math.min(100,S.sleep.at(-1).m/((u.sleep||8)*60)*100):0}%"></b></div><small>Meta: ${u.sleep||8}h</small></div>
+<div class="card ${total()<cost()?'c-r':total()>cost()?'c-g':'c-o'}"><div class="row" style="justify-content:space-between"><small>Investimentos</small><button onclick="S.hide=!S.hide;render()" aria-label="Mostrar ou ocultar valor">${S.hide?'🙈':'👁'}</button></div><div class="big">${money(total())}</div>${pct()}</div></div>
 ${sec('Mercado ao vivo','Dólar, euro, cripto e indicadores do Banco Central.')}${ticker()}
 <div class="grid g2"><div class="card"><h3>Estudo nos últimos 7 dias</h3>${chart(mins,(u.hours||2)*60)}</div><div class="card"><h3>Minha carteira</h3>${donut()||'<p class="mut">Cadastre seus ativos em Investimentos para ver a distribuição.</p>'}<p><button onclick="go('Investimentos')">Abrir carteira</button></p></div></div>`},
 Estudo(){return`<div class="card"><h2>Foco</h2><div class="row"><input id="sub" placeholder="O que você vai estudar?"><button class="p" onclick="start()">Entrar em modo foco</button></div></div><div class="card grid" style="display:block"><h3>Últimos 7 dias</h3>${chart(mins,(S.user?.hours||2)*60)}${exp('study')}${list('study',x=>`${x.d} · ${esc(x.s)} · ${hm(x.m)}`)}</div>`},
@@ -237,14 +285,24 @@ ${sec('Mercado ao vivo','Atualizado automaticamente a cada minuto.')}${ticker()}
 ${sec('Seus ativos','Resultado de cada um desde o preço que você pagou.')}<div class="card">${table()}<p class="row"><button onclick="quotes()">Atualizar cotações</button><input placeholder="Token brapi.dev (ações)" value="${esc(S.token||'')}" onchange="S.token=this.value.trim();save()"><button onclick="S.hide=!S.hide;render()">${S.hide?'Mostrar':'Ocultar'} valores</button></p></div>`},
 Banners(){return`${bcard()}<div class="chips">${['Todos',...Object.keys(themes)].map(t=>`<button class="${t==cat?'on':''}" onclick="cat='${t}';render()">${t}</button>`).join('')}</div><div class="grid">${banners.map((b,i)=>cat=='Todos'||cat==b.t?`<button class="bn ${i==S.banner?'on':''}" style="${b.css}" onclick="S.banner=${i};render()"><i>${b.i}</i><span>${b.n}</span></button>`:'').join('')}</div>`}};
 
-function render(){if(!ready)return;save();$('#nav').innerHTML=navGroups().map(([n,l])=>`<div class="ng"><small>${n}</small>${l.map(t=>`<button class="${t==tab?'on':''}" onclick="go('${t}')">${t}</button>`).join('')}</div>`).join('');$('#app').innerHTML=views[tab]()}
-function go(t){tab=t;render();if(t=='Painel'||t=='Investimentos')market();const a=$('#app');a.classList.remove('in');a.offsetWidth;a.classList.add('in')}
+function render(){if(!ready)return;save();$('#nav').innerHTML=sbTop()+navGroups().map(([n,l])=>`<div class="ng"><small>${n}</small>${l.map(t=>`<button class="${t==tab?'on':''}" onclick="go('${t}')">${IC[t]||''} ${t}</button>`).join('')}</div>`).join('');$('#app').innerHTML=head()+(ST[tab]?ST[tab]():'')+views[tab]()}
+function go(t){tab=t;if(innerWidth<=900)sb(false);render();if(t=='Painel'||t=='Investimentos')market();const a=$('#app');a.classList.remove('in');a.offsetWidth;a.classList.add('in')}
 function add(k,o,req){if(!String(req).trim())return toast('Preencha o campo antes de adicionar');S[k].push(o);render()}
 function del(k,i){S[k].splice(i,1);render()}
 function drink(ml){if(!(ml>0))return toast('Informe a quantidade em ml');last=Date.now();add('water',{d:day(),h:new Date().toTimeString().slice(0,5),ml},ml)}
 function addSleep(){const a=$('#s1').value,b=$('#s2').value;if(!a||!b)return;const t=v=>+v.slice(0,2)*60+ +v.slice(3);add('sleep',{d:day(),a,b,m:(t(b)-t(a)+1440)%1440},a)}
 
-function photo(el){const f=el.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(img.width,img.height);c.width=c.height=256;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);S.photo=c.toDataURL('image/jpeg',.85);render()};img.src=URL.createObjectURL(f)}
+let ED=null;
+function edOpen(src,kind){const img=new Image();img.onload=()=>{const p=kind=='p',W=p?280:Math.min(640,innerWidth-80),H=p?280:Math.round(W/4);ED={img,kind,W,H,min:Math.max(W/img.width,H/img.height)};ED.s=ED.min;ED.x=(W-img.width*ED.s)/2;ED.y=(H-img.height*ED.s)/2;let m=$('#ed');if(!m){m=document.createElement('div');m.id='ed';document.body.appendChild(m)}
+m.innerHTML=`<div class="edb"><h3>${p?'Enquadrar foto de perfil':'Enquadrar banner'}</h3><small class="mut">Arraste para mover · use o zoom para aproximar</small><div id="edf" style="width:${W}px;height:${H}px;border-radius:${p?'50%':'16px'}" onpointerdown="edDown(event)" onwheel="edWheel(event)"><img id="edi" src="${img.src}" alt="" draggable="false"></div><div class="row">−<input type="range" id="edz" min="0" max="100" value="0" style="flex:1;max-width:260px" oninput="edZoom(this.value)">+</div><div class="row"><button onclick="edClose()">Cancelar</button><button class="p" onclick="edSave()">Salvar</button></div></div>`;m.style.display='grid';edPaint()};img.src=src}
+function edPaint(){const e=ED,i=$('#edi'),iw=e.img.width*e.s,ih=e.img.height*e.s;e.x=Math.min(0,Math.max(e.W-iw,e.x));e.y=Math.min(0,Math.max(e.H-ih,e.y));i.style.cssText=`left:${e.x}px;top:${e.y}px;width:${iw}px;height:${ih}px`}
+function edZoom(v){const e=ED,cx=(e.W/2-e.x)/e.s,cy=(e.H/2-e.y)/e.s;e.s=e.min*(1+3*v/100);e.x=e.W/2-cx*e.s;e.y=e.H/2-cy*e.s;edPaint()}
+function edWheel(v){v.preventDefault();const z=$('#edz');z.value=Math.max(0,Math.min(100,+z.value-v.deltaY/8));edZoom(z.value)}
+function edDown(v){const e=ED,x0=v.clientX-e.x,y0=v.clientY-e.y,f=v.currentTarget;f.setPointerCapture(v.pointerId);const mv=m=>{e.x=m.clientX-x0;e.y=m.clientY-y0;edPaint()},up=()=>{f.removeEventListener('pointermove',mv);f.removeEventListener('pointerup',up)};f.addEventListener('pointermove',mv);f.addEventListener('pointerup',up)}
+function edClose(){$('#ed').style.display='none';ED=null}
+function edSave(){const e=ED,p=e.kind=='p',c=document.createElement('canvas');c.width=p?256:1600;c.height=p?256:400;c.getContext('2d').drawImage(e.img,-e.x/e.s,-e.y/e.s,e.W/e.s,e.H/e.s,0,0,c.width,c.height);if(p)S.photo=c.toDataURL('image/jpeg',.85);else{S.bimg=c.toDataURL('image/jpeg',.8);S.bx=S.by=50;S.bz=100;S.banner=-1}edClose();render()}
+function photo(el){const f=el.files[0];el.value='';if(f)edOpen(URL.createObjectURL(f),'p')}
+function bimg(el){const f=el.files[0];el.value='';if(f)edOpen(URL.createObjectURL(f),'b')}
 
 let acc=0,t0=0,tick=null,subject='';
 const elapsed=()=>acc+(t0?Date.now()-t0:0);
@@ -289,7 +347,7 @@ const{data:{session}}=await db.auth.getSession();if(!session)return landing();me
 const p=await db.from('profiles').select('status,nome').eq('id',me.id).single();if(p.error)return wait('Não foi possível carregar sua conta.');
 if(p.data.status=='bloqueado')return wait('Seu acesso está bloqueado.');if(p.data.status!='aprovado'){wait('Seu cadastro está aguardando aprovação. Assim que for aceito, as perguntas aparecem aqui.');poll=setTimeout(boot,20000);return}
 const r=await db.from('dados').select('estado').eq('user_id',me.id).maybeSingle();if(r.error)return wait('Não foi possível carregar seus dados.');await db.rpc('registrar_entrada');staff=!!(await db.rpc('is_staff')).data;enter(r.data?.estado,p.data.nome)}
-function enter(estado,nome){S={...base,...estado};ready=true;if(!S.user)return setup(nome);$('#setup').style.display='none';render();market();if(S.inv.length)quotes()}
+function enter(estado,nome){S={...base,...estado};ready=true;if(!S.user)return setup(nome);$('#setup').style.display='none';sb(innerWidth>900);render();market();if(S.inv.length)quotes()}
 function demo(nome){let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}enter(s,nome)}
 
 async function landing(){clearTimeout(poll);const e=$('#setup'),go1=me?'boot()':'login(true)';
@@ -316,7 +374,8 @@ const divisao=d=>d>=180?'Diamante':d>=90?'Ouro':d>=30?'Prata':d>=7?'Bronze':'Fer
 const mini=p=>`<div class="av" style="width:44px;height:44px;font-size:18px;${foto(p.foto)?`background-image:url(${foto(p.foto)})`:''}">${foto(p.foto)?'':'👤'}</div>`;
 async function loadRank(){if(!db)return;const{data,error}=await db.rpc('ranking',{periodo:per||null});const e=$('#rank');if(!e)return;if(error||!data)return e.textContent='Não foi possível carregar o ranking.';
 const top=data.filter(p=>p.pos<=10);meu=data.find(p=>p.eu);
-e.innerHTML=`<div class="pod">${[1,0,2].filter(i=>top[i]).map(i=>`<div style="min-height:${[190,160,135][i]}px"><b>#${i+1}</b>${mini(top[i])}${esc(top[i].nome||'')}<br><small>🔥 ${top[i].seq}</small></div>`).join('')}</div><ul>${[...(meu?[meu]:[]),...top].map(p=>`<li class="${p.eu?'me':''}"><b>${p.pos}º</b><span class="row" style="flex:1">${mini(p)}${esc(p.nome||'')}${p.eu?' (você)':''}</span><small>🔥 ${p.seq} · ${p.dias} dia(s)</small></li>`).join('')}</ul>${meu&&!per?`<div class="cart">${mini(meu)}<h2>${esc(meu.nome||'')}</h2><p>Divisão ${divisao(meu.dias)} · ${meu.pos}º geral</p><div class="big">🔥 ${meu.seq}</div><p>Recorde: ${meu.recorde} · Dias na PACEURA: ${meu.dias}</p><button class="p" onclick="card()">Compartilhar meu card</button></div>`:''}`}
+const mx=Math.max(1,...top.map(p=>p.dias)),MD=['🥇','🥈','🥉'],MC=['#facc15','#cbd5e1','#fb923c'];
+e.innerHTML=`${meu?`<div class="grid">${k('c-o','Sua posição',meu.pos+'º',per?'no período':'no geral')}${k('c-r','Ofensiva','🔥 '+meu.seq,'recorde '+meu.recorde)}${k('c-g','Dias ativos',meu.dias,'Divisão '+divisao(meu.dias))}</div>`:''}<div class="pod">${[1,0,2].filter(i=>top[i]).map(i=>`<div style="min-height:${[200,165,140][i]}px;background:linear-gradient(180deg,${MC[i]}d0,#1b55a355);color:#0b1220"><span style="font-size:2rem">${MD[i]}</span>${mini(top[i])}<b>${esc(top[i].nome||'')}</b><br><small style="color:#0b1220b8">🔥 ${top[i].seq} · ${top[i].dias} dias</small></div>`).join('')}</div><ul class="rk">${[...(meu&&meu.pos>10?[meu]:[]),...top].map(p=>`<li class="${p.eu?'me':''}"><b class="pos" style="${p.pos<=3?`background:${MC[p.pos-1]};color:#0b1220`:''}">${p.pos}º</b><span style="flex:1"><span class="row">${mini(p)}${esc(p.nome||'')}${p.eu?' <small>(você)</small>':''}</span><div class="bar" style="margin-top:6px"><b style="width:${p.dias/mx*100}%;background:${p.eu?'#22d3ee':'#4ade80'}"></b></div></span><small>🔥 ${p.seq} · ${p.dias} dia(s)</small></li>`).join('')}</ul>${meu&&!per?`<div class="cart">${mini(meu)}<h2>${esc(meu.nome||'')}</h2><p>Divisão ${divisao(meu.dias)} · ${meu.pos}º geral</p><div class="big">🔥 ${meu.seq}</div><p>Recorde: ${meu.recorde} · Dias na PACEURA: ${meu.dias}</p><button class="p" onclick="card()">Compartilhar meu card</button></div>`:''}`}
 function card(){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;const gr=x.createLinearGradient(0,0,0,1350);gr.addColorStop(0,'#1b55a3');gr.addColorStop(1,'#000');x.fillStyle=gr;x.fillRect(0,0,1080,1350);x.strokeStyle='#7dd3fc';x.lineWidth=16;x.strokeRect(40,40,1000,1270);x.fillStyle='#fff';x.textAlign='center';
 [['PACEURA',180,80],[meu.nome,390,70],['Divisão '+divisao(meu.dias),520,60],['🔥 '+meu.seq,780,190],['dias de ofensiva',880,50],[`${meu.pos}º no ranking geral`,1030,60],[`Recorde: ${meu.recorde} · Total: ${meu.dias} dias`,1130,46],['SUA VIDA, SUA AURA, SUA EVOLUÇÃO.',1250,40]].forEach(([t,y,s])=>{x.font=`bold ${s}px system-ui`;x.fillText(t,540,y,940)});
 c.toBlob(async b=>{const file=new File([b],'paceura-card.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{return await navigator.share({files:[file]})}catch(e){if(e.name=='AbortError')return}}down(b,file.name)})}
@@ -325,7 +384,7 @@ async function review(){const texto=$('#av').value.trim();if(!texto)return toast
 
 async function loadAcc(){const[a,l,r]=await Promise.all([db.from('profiles').select('*').order('criado_em',{ascending:false}),db.from('entradas').select('user_id,quando').order('quando',{ascending:false}).limit(1000),db.from('avaliacoes').select('*').eq('publicada',false)]);const e=$('#acc');if(!e)return;if(a.error)return e.textContent='Erro ao carregar a lista.';
 const ult=id=>{const x=l.data?.find(v=>v.user_id==id);return x?new Date(x.quando).toLocaleString('pt-BR'):'sem registro'};
-e.innerHTML=`<ul>${a.data.map(p=>`<li><span><b>${esc(p.nome||'')}</b> ${esc(p.email)}<br><small>${p.status}${p.aprovado_por?' (por '+esc(p.aprovado_por)+')':''} · Última entrada: ${ult(p.id)} · ${genders[p.genero]||'sem gênero'} · Sonho: ${esc(p.sonho||'-')} · ${esc((p.objetivos||[]).join(', '))}</small></span>${p.email==ADMIN?'':`<span class="row"><button class="p" onclick="setStatus('${p.id}','aprovado')">Aprovar</button><button onclick="setStatus('${p.id}','bloqueado')">Bloquear</button></span>`}</li>`).join('')}</ul><h3>Avaliações pendentes</h3><ul>${(r.data||[]).map(v=>`<li><span>${'★'.repeat(v.nota)} ${esc(v.texto)}</span><button onclick="publish('${v.user_id}')">Publicar</button></li>`).join('')||'<li class="mut">Nenhuma pendente.</li>'}</ul>`}
+e.innerHTML=`<ul>${a.data.map(p=>`<li><span><b>${esc(p.nome||'')}</b> ${esc(p.email)}<br><small>${p.status}${p.aprovado_por?' (por '+esc(p.aprovado_por)+')':''} · Última entrada: ${ult(p.id)} · ${genders[p.genero]||'sem gênero'} · Sonho: ${esc(p.sonho||'-')} · ${esc((p.objetivos||[]).join(', '))}</small></span>${p.email==ADMIN?'':`<span class="row"><button class="ok" onclick="setStatus('${p.id}','aprovado')">Aprovar</button><button class="no" onclick="setStatus('${p.id}','bloqueado')">Bloquear</button></span>`}</li>`).join('')}</ul><h3>Avaliações pendentes</h3><ul>${(r.data||[]).map(v=>`<li><span>${'★'.repeat(v.nota)} ${esc(v.texto)}</span><button onclick="publish('${v.user_id}')">Publicar</button></li>`).join('')||'<li class="mut">Nenhuma pendente.</li>'}</ul>`}
 async function setStatus(id,status){const{error}=await db.from('profiles').update({status}).eq('id',id);if(error)toast('Não foi possível alterar o acesso');loadAcc()}
 async function publish(id){const{error}=await db.from('avaliacoes').update({publicada:true}).eq('user_id',id);if(error)toast('Não foi possível publicar');loadAcc()}
 async function loadTeam(){if(!db)return;const{data}=await db.from('equipe').select('email');const e=$('#team');if(e)e.innerHTML=`<ul>${(data||[]).map(m=>`<li>${esc(m.email)}<button data-e="${esc(m.email)}" onclick="delTeam(this.dataset.e)">Remover</button></li>`).join('')||'<li class="mut">Só você por enquanto.</li>'}</ul>`}
